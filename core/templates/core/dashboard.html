@@ -1,0 +1,26 @@
+{% extends "base.html" %} {% block content %}
+<h1>Dashboard</h1>
+<p>Hi {{ user.username }}</p>
+
+<h2>Meine nächsten Termine</h2>
+<ul>
+  {% for t in naechste_termine %}
+  <li>
+    <a href="{% url 'termine:detail' t.pk %}">{{ t.titel }}</a>
+    – {{ t.datum|date:"d.m.Y H:i" }}
+  </li>
+  {% empty %}
+  <li>Keine anstehenden Termine.</li>
+  {% endfor %}
+</ul>
+
+<h2>Meine Hunde</h2>
+<ul>
+  {% for hund in hunde %}
+  <li>{{ hund.name }}{% if hund.rasse %} ({{ hund.rasse }}){% endif %}</li>
+  {% empty %}
+  <li>Noch keine Hunde eingetragen.</li>
+  {% endfor %}
+</ul>
+<p><a href="{% url 'accounts:hund_hinzufuegen' %}">Hund hinzufügen</a></p>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %} {% block content %}
+<h1>{{ termin.titel }}</h1>
+<p>{{ termin.datum|date:"d.m.Y H:i" }} Uhr, {{ termin.ort }}</p>
+<p>{{ termin.beschreibung }}</p>
+<p>Freie Plätze: {{ termin.freie_plaetze }} von {{ termin.max_teilnehmer }}</p>
+
+{% if not user.is_trainer %} {% if termin.ist_voll %}
+<p>Ausgebucht.</p>
+{% else %}
+<a href="{% url 'termine:anmelden' termin.pk %}">Anmelden</a>
+{% endif %} {% endif %}
+<p><a href="{% url 'termine:liste' %}">Zurück</a></p>
+{% endblock %}

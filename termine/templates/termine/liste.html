@@ -1,0 +1,16 @@
+{% extends "base.html" %} {% block content %}
+<h1>Termine</h1>
+{% if user.is_trainer %}
+<p><a href="{% url 'termine:erstellen' %}">Neuer Termin</a></p>
+{% endif %}
+<ul>
+  {% for t in termine %}
+  <li>
+    <a href="{% url 'termine:detail' t.pk %}">{{ t.titel }}</a>
+    – {{ t.datum|date:"d.m.Y H:i" }}, {{ t.ort }} ({{ t.freie_plaetze }} frei)
+  </li>
+  {% empty %}
+  <li>Keine Termine vorhanden.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

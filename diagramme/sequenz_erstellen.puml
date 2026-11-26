@@ -1,0 +1,17 @@
+@startuml erstellen
+title Termin erstellen
+
+actor Trainer as P
+participant "Weboberfläche" as UI
+participant ":Trainer" as TR
+participant ":Termin" as T
+database "Datenbank" as DB
+
+P -> UI : Formular ausfüllen
+UI -> TR : terminErstellen(termin)
+TR -> T : new Termin(...)
+TR -> DB : Termin speichern
+DB --> TR : OK
+TR --> UI : Termin erstellt
+UI --> P : Bestätigung
+@enduml

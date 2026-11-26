@@ -1,0 +1,6 @@
+{% extends "base.html" %} {% block content %}
+<h1>{{ uebung.titel }}</h1>
+<p>Schwierigkeit: {{ uebung.get_schwierigkeit_display }}</p>
+<div>{{ uebung.inhalt|linebreaks }}</div>
+<p><a href="{% url 'lektionen:liste' %}">Zurück</a></p>
+{% endblock %}

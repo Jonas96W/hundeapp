@@ -1,0 +1,68 @@
+@startuml Hundetraining-App
+title Klassendiagramm Hundetraining-App
+
+class Benutzer {
+    - id : int
+    - name : String
+    - email : String
+    - passwortHash : String
+    + login(email, passwort) : boolean
+}
+
+class Besitzer {
+    + hundHinzufuegen(hund : Hund)
+    + meineTermine() : List<Termin>
+    + anmelden(termin : Termin, hund : Hund) : Anmeldung
+}
+
+class Trainer {
+    - qualifikation : String
+    + terminErstellen(termin : Termin)
+    + uebungVerfassen(uebung : Uebung)
+}
+
+class Hund {
+    - id : int
+    - name : String
+    - rasse : String
+    - geburtsdatum : Date
+    + getAlter() : int
+}
+
+class Termin {
+    - id : int
+    - titel : String
+    - beschreibung : String
+    - datum : DateTime
+    - ort : String
+    - maxTeilnehmer : int
+    + freiePlaetze() : int
+    + istVoll() : boolean
+}
+
+class Anmeldung {
+    - id : int
+    - anmeldedatum : DateTime
+    - status : String
+    + bestaetigen()
+    + stornieren()
+}
+
+class Uebung {
+    - id : int
+    - titel : String
+    - inhalt : String
+    - schwierigkeit : String
+}
+
+Benutzer <|-- Besitzer
+Benutzer <|-- Trainer
+
+Besitzer "1" --> "*" Hund : besitzt
+Trainer "1" --> "*" Termin : erstellt
+Trainer "1" --> "*" Uebung : verfasst
+
+Anmeldung "*" --> "1" Termin
+Anmeldung "*" --> "1" Besitzer
+Anmeldung "*" --> "1" Hund
+@enduml

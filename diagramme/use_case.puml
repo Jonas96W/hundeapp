@@ -1,0 +1,38 @@
+@startuml use-case
+title Anwendungsfalldiagramm Hundetraining-App
+left to right direction
+
+actor Benutzer
+actor Besitzer
+actor Trainer
+
+Benutzer <|-- Besitzer
+Benutzer <|-- Trainer
+
+rectangle "Hundetraining-App" {
+    usecase "Einloggen" as UC1
+    usecase "Termine ansehen" as UC2
+    usecase "Übungen ansehen" as UC3
+
+    usecase "Dashboard ansehen\n(eigene Termine)" as UC4
+    usecase "Zu Termin anmelden" as UC5
+    usecase "Hund auswählen" as UC6
+    usecase "Hund hinzufügen" as UC7
+
+    usecase "Termin erstellen" as UC8
+    usecase "Übung verfassen" as UC9
+}
+
+Benutzer --> UC1
+Benutzer --> UC2
+Benutzer --> UC3
+
+Besitzer --> UC4
+Besitzer --> UC5
+Besitzer --> UC7
+
+Trainer --> UC8
+Trainer --> UC9
+
+UC5 ..> UC6 : <<include>>
+@enduml

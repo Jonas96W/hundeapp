@@ -1,0 +1,16 @@
+{% extends "base.html" %} {% block content %}
+<h1>Übungen</h1>
+{% if user.is_trainer %}
+<p><a href="{% url 'lektionen:erstellen' %}">Neue Übung</a></p>
+{% endif %}
+<ul>
+  {% for u in uebungen %}
+  <li>
+    <a href="{% url 'lektionen:detail' u.pk %}">{{ u.titel }}</a> ({{
+    u.get_schwierigkeit_display }})
+  </li>
+  {% empty %}
+  <li>Keine Übungen vorhanden.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,18 @@
+@startuml anmeldung
+title Anmeldung zu einem Termin
+
+actor Besitzer as P
+participant "Weboberfläche" as UI
+participant ":Besitzer" as B
+participant ":Anmeldung" as A
+database "Datenbank" as DB
+
+P -> UI : Termin und Hund auswählen
+UI -> B : anmelden(termin, hund)
+B -> A : new Anmeldung(besitzer, hund, termin)
+A -> DB : speichern
+DB --> A : OK
+A --> B : Anmeldung
+B --> UI : Anmeldung
+UI --> P : Bestätigung
+@enduml
